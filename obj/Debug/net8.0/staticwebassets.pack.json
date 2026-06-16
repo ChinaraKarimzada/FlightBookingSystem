@@ -1,0 +1,341 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\FlightBookingSystem.bundle.scp.css",
+      "PackagePath": "staticwebassets\\FlightBookingSystem.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\0757bf68-d1ed-43f5-a95c-2827db773438_download (3).jpg",
+      "PackagePath": "staticwebassets\\images\\airlines\\0757bf68-d1ed-43f5-a95c-2827db773438_download (3).jpg"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\0e3fe5af-768d-4c21-81da-b9a3edd315f1_download (10).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\0e3fe5af-768d-4c21-81da-b9a3edd315f1_download (10).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\1347ff60-2b7f-42b9-a347-d102dc2379ba_download (1).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\1347ff60-2b7f-42b9-a347-d102dc2379ba_download (1).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\1af1f740-0da2-4103-856c-2e806b18b18e_download (2).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\1af1f740-0da2-4103-856c-2e806b18b18e_download (2).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\2bdab9ac-0dad-4102-a5a7-9095855a3b3a_download (3).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\2bdab9ac-0dad-4102-a5a7-9095855a3b3a_download (3).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\3285b9fc-2c77-4226-82ce-06df8dee34d5_download (9).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\3285b9fc-2c77-4226-82ce-06df8dee34d5_download (9).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\5591734b-da6a-4241-bf5c-58745f4b0754_download (13).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\5591734b-da6a-4241-bf5c-58745f4b0754_download (13).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\636cb4d0-606a-41c4-8f7d-3d9dd8e69de1_download (14).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\636cb4d0-606a-41c4-8f7d-3d9dd8e69de1_download (14).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\6af38004-2396-4af3-b859-46a1e82ce04b_Sunlight+Air+Logo+1920+x+1080.webp",
+      "PackagePath": "staticwebassets\\images\\airlines\\6af38004-2396-4af3-b859-46a1e82ce04b_Sunlight+Air+Logo+1920+x+1080.webp"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\70cfd697-1608-4662-b06f-ec48ce65ca5d_download (11).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\70cfd697-1608-4662-b06f-ec48ce65ca5d_download (11).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\7651de30-df1a-4e17-9126-2679889420ad_download (4).jpg",
+      "PackagePath": "staticwebassets\\images\\airlines\\7651de30-df1a-4e17-9126-2679889420ad_download (4).jpg"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\b297cc67-9d74-47df-81b4-bc17c589aead_download (5).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\b297cc67-9d74-47df-81b4-bc17c589aead_download (5).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\b8f5eb5c-0dc3-480a-93ea-160b900ff2b6_sunlight-air.png",
+      "PackagePath": "staticwebassets\\images\\airlines\\b8f5eb5c-0dc3-480a-93ea-160b900ff2b6_sunlight-air.png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\c0f3dc52-4d2f-4348-b374-af78411fe9d5_download.png",
+      "PackagePath": "staticwebassets\\images\\airlines\\c0f3dc52-4d2f-4348-b374-af78411fe9d5_download.png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\c4334291-c41c-49f6-9241-adcea401fa02_download (12).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\c4334291-c41c-49f6-9241-adcea401fa02_download (12).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\c83abd4c-b124-4841-b246-20aef514772c_download (7).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\c83abd4c-b124-4841-b246-20aef514772c_download (7).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\d1d5ee86-d52f-4370-b01a-574b23221d9d_download (8).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\d1d5ee86-d52f-4370-b01a-574b23221d9d_download (8).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\d6ba1e76-eed5-42d0-b50f-b166fa41b834_download (6).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\d6ba1e76-eed5-42d0-b50f-b166fa41b834_download (6).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\images\\airlines\\feec4cf3-d847-4b88-9128-1724ea4d08ae_download (4).png",
+      "PackagePath": "staticwebassets\\images\\airlines\\feec4cf3-d847-4b88-9128-1724ea4d08ae_download (4).png"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Kamran\\Desktop\\FlightBookingSystem\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.FlightBookingSystem.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.FlightBookingSystem.props",
+      "PackagePath": "build\\FlightBookingSystem.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.FlightBookingSystem.props",
+      "PackagePath": "buildMultiTargeting\\FlightBookingSystem.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.FlightBookingSystem.props",
+      "PackagePath": "buildTransitive\\FlightBookingSystem.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

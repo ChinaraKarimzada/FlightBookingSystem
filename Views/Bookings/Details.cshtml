@@ -1,0 +1,118 @@
+@model FlightBookingSystem.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Details";
+    var isPast = Model.Flight!.DepartureTime <= DateTime.Now;
+}
+
+<section class="bg-primary-custom text-white py-4">
+    <div class="container">
+        <h1 class="mb-0">
+            <i class="fas fa-ticket-alt me-2"></i>Booking Confirmation
+        </h1>
+        <p class="mb-0">Booking ID: #@Model.Id</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-check-circle text-success fa-4x mb-3"></i>
+                            <h3 class="fw-bold">Booking Confirmed</h3>
+                            <p class="text-muted">Your flight has been successfully booked</p>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5 class="fw-bold mb-3">Passenger Information</h5>
+                                <div class="mb-2">
+                                    <strong>Name:</strong> @Model.User!.FirstName @Model.User.LastName
+                                </div>
+                                <div class="mb-2">
+                                    <strong>Email:</strong> @Model.User.Email
+                                </div>
+                                <div class="mb-2">
+                                    <strong>Booking Date:</strong> @Model.BookingDate.ToString("MMMM dd, yyyy")
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-center">
+                                @if (!string.IsNullOrEmpty(Model.Flight.Airline!.LogoUrl))
+                                {
+                                    <img src="@Model.Flight.Airline.LogoUrl" alt="@Model.Flight.Airline.Name" style="max-height: 100px;">
+                                }
+                                <div class="mt-2">
+                                    <span class="badge badge-airline fs-6">@Model.Flight.Airline.Name</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h5 class="fw-bold mb-3">Flight Information</h5>
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <strong><i class="fas fa-plane text-primary me-2"></i>Flight Number:</strong>
+                                        <div>@Model.Flight.FlightNumber</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong><i class="fas fa-plane-up text-primary me-2"></i>Aircraft:</strong>
+                                        <div>@Model.Flight.Aircraft!.Model</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong><i class="fas fa-map-marker-alt text-primary me-2"></i>From:</strong>
+                                        <div>@Model.Flight.Origin</div>
+                                        <small class="text-muted">@Model.Flight.DepartureTime.ToString("MMM dd, yyyy HH:mm")</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <strong><i class="fas fa-map-marker-alt text-success me-2"></i>To:</strong>
+                                        <div>@Model.Flight.Destination</div>
+                                        <small class="text-muted">@Model.Flight.ArrivalTime.ToString("MMM dd, yyyy HH:mm")</small>
+                                    </div>
+                                    <div class="col-md-12 text-center mt-3">
+                                        <div class="p-3 bg-white rounded">
+                                            <strong>Your Seat:</strong>
+                                            <div class="display-4 text-primary">@Model.SeatNumber</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Important:</strong> Please arrive at the airport at least 2 hours before departure time.
+                        </div>
+                        
+                        @if (isPast)
+                        {
+                            <div class="alert alert-secondary">
+                                <i class="fas fa-check me-2"></i>This flight has been completed.
+                            </div>
+                        }
+                        else
+                        {
+                            <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Are you sure you want to cancel this booking? This action cannot be undone.');">
+                                <div class="d-flex justify-content-between">
+                                    <a asp-action="MyBookings" class="btn btn-outline-secondary">
+                                        <i class="fas fa-arrow-left me-2"></i>Back to My Bookings
+                                    </a>
+                                    <button type="submit" class="btn btn-danger">
+                                        <i class="fas fa-times me-2"></i>Cancel Booking
+                                    </button>
+                                </div>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+```
+

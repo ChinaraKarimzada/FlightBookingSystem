@@ -1,0 +1,79 @@
+@model FlightBookingSystem.Models.Aircraft
+
+@{
+    ViewData["Title"] = "Delete Aircraft";
+    var hasFlights = Model.Flights?.Any() ?? false;
+    var canDelete = !hasFlights;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Delete Aircraft
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    @if (!canDelete)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-ban me-2"></i>
+                            <strong>Cannot Delete!</strong> This aircraft has related data.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Are you sure you want to delete this aircraft?
+                        </div>
+                    }
+                    
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-plane-up text-primary me-2"></i>@Model.Model
+                            </h5>
+                            <p class="card-text">
+                                <strong>Manufacturer:</strong> @Model.Manufacturer<br>
+                                <strong>Airline:</strong> <span class="badge badge-airline">@Model.Airline!.Name</span><br>
+                                <strong>Seat Capacity:</strong> <span class="badge bg-primary">@Model.SeatCapacity seats</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    @if (hasFlights)
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fas fa-calendar-alt me-2"></i>
+                            <strong>@Model.Flights!.Count Flight(s)</strong> must be deleted first
+                        </div>
+                    }
+                    
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Back to List
+                            </a>
+                            @if (canDelete)
+                            {
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash me-2"></i>Delete Aircraft
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-secondary" disabled>
+                                    <i class="fas fa-ban me-2"></i>Cannot Delete
+                                </button>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

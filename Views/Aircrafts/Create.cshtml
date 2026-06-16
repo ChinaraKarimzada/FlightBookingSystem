@@ -1,0 +1,73 @@
+@model FlightBookingSystem.Models.Aircraft
+
+@{
+    ViewData["Title"] = "Create Aircraft";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header-custom">
+                    <h3 class="mb-0">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Aircraft
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Model" class="form-label">
+                                <i class="fas fa-plane-up me-2"></i>Aircraft Model
+                            </label>
+                            <input asp-for="Model" class="form-control" placeholder="e.g., Airbus A320" />
+                            <span asp-validation-for="Model" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Manufacturer" class="form-label">
+                                <i class="fas fa-industry me-2"></i>Manufacturer
+                            </label>
+                            <input asp-for="Manufacturer" class="form-control" placeholder="e.g., Airbus" />
+                            <span asp-validation-for="Manufacturer" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="SeatCapacity" class="form-label">
+                                <i class="fas fa-chair me-2"></i>Seat Capacity
+                            </label>
+                            <input asp-for="SeatCapacity" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="SeatCapacity" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="AirlineId" class="form-label">
+                                <i class="fas fa-building me-2"></i>Airline
+                            </label>
+                            <select asp-for="AirlineId" class="form-select" asp-items="ViewBag.Airlines">
+                                <option value="">-- Select Airline --</option>
+                            </select>
+                            <span asp-validation-for="AirlineId" class="text-danger small"></span>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Create Aircraft
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

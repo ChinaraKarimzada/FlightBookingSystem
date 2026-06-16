@@ -1,0 +1,116 @@
+@model FlightBookingSystem.Models.Flight
+
+@{
+    ViewData["Title"] = "Create Flight";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header-custom">
+                    <h3 class="mb-0">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Flight
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FlightNumber" class="form-label">
+                                    <i class="fas fa-plane me-2"></i>Flight Number
+                                </label>
+                                <input asp-for="FlightNumber" class="form-control" placeholder="e.g., PR123" />
+                                <span asp-validation-for="FlightNumber" class="text-danger small"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AirlineId" class="form-label">
+                                    <i class="fas fa-building me-2"></i>Airline
+                                </label>
+                                <select asp-for="AirlineId" class="form-select" asp-items="ViewBag.Airlines">
+                                    <option value="">-- Select Airline --</option>
+                                </select>
+                                <span asp-validation-for="AirlineId" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Origin" class="form-label">
+                                    <i class="fas fa-plane-departure me-2"></i>Origin
+                                </label>
+                                <input asp-for="Origin" class="form-control" placeholder="e.g., Manila" />
+                                <span asp-validation-for="Origin" class="text-danger small"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Destination" class="form-label">
+                                    <i class="fas fa-plane-arrival me-2"></i>Destination
+                                </label>
+                                <input asp-for="Destination" class="form-control" placeholder="e.g., Cebu" />
+                                <span asp-validation-for="Destination" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DepartureTime" class="form-label">
+                                    <i class="fas fa-clock me-2"></i>Departure Date & Time
+                                </label>
+                                <input asp-for="DepartureTime" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="DepartureTime" class="text-danger small"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ArrivalTime" class="form-label">
+                                    <i class="fas fa-clock me-2"></i>Arrival Date & Time
+                                </label>
+                                <input asp-for="ArrivalTime" class="form-control" type="datetime-local" />
+                                <span asp-validation-for="ArrivalTime" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AircraftId" class="form-label">
+                                    <i class="fas fa-plane-up me-2"></i>Aircraft
+                                </label>
+                                <select asp-for="AircraftId" class="form-select" asp-items="ViewBag.Aircrafts">
+                                    <option value="">-- Select Aircraft --</option>
+                                </select>
+                                <span asp-validation-for="AircraftId" class="text-danger small"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TotalSeats" class="form-label">
+                                    <i class="fas fa-chair me-2"></i>Total Seats
+                                </label>
+                                <input asp-for="TotalSeats" class="form-control" type="number" min="1" max="600" value="180" />
+                                <span asp-validation-for="TotalSeats" class="text-danger small"></span>
+                                <small class="text-muted">Seats will be auto-generated (max 600)</small>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Create Flight
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

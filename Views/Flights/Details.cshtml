@@ -1,0 +1,281 @@
+@model FlightBookingSystem.Models.Flight
+
+@{
+    ViewData["Title"] = "Flight Details";
+    var availableSeats = Model.Seats.Where(s => !s.IsBooked).ToList();
+    var bookedSeats = Model.Seats.Where(s => s.IsBooked).ToList();
+}
+
+<!-- Flight Header -->
+<section class="bg-primary-custom text-white py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">
+                    <i class="fas fa-plane me-2"></i>@Model.FlightNumber
+                </h1>
+                <p class="lead mb-0">@Model.Origin → @Model.Destination</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="badge badge-airline fs-5">@Model.Airline!.Name</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Flight Details -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Flight Info Card -->
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-4">
+                            <i class="fas fa-info-circle text-primary me-2"></i>Flight Information
+                        </h4>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <strong><i class="fas fa-calendar text-primary me-2"></i>Departure Date:</strong>
+                                    <div>@Model.DepartureTime.ToString("MMMM dd, yyyy")</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong><i class="fas fa-clock text-primary me-2"></i>Departure Time:</strong>
+                                    <div class="fs-4 text-primary">@Model.DepartureTime.ToString("HH:mm")</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong><i class="fas fa-map-marker-alt text-primary me-2"></i>Origin:</strong>
+                                    <div>@Model.Origin</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <strong><i class="fas fa-calendar text-success me-2"></i>Arrival Date:</strong>
+                                    <div>@Model.ArrivalTime.ToString("MMMM dd, yyyy")</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong><i class="fas fa-clock text-success me-2"></i>Arrival Time:</strong>
+                                    <div class="fs-4 text-success">@Model.ArrivalTime.ToString("HH:mm")</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong><i class="fas fa-map-marker-alt text-success me-2"></i>Destination:</strong>
+                                    <div>@Model.Destination</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="fas fa-plane-up fa-2x text-primary mb-2"></i>
+                                    <div><strong>Aircraft</strong></div>
+                                    <div>@Model.Aircraft!.Model</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="fas fa-chair fa-2x text-success mb-2"></i>
+                                    <div><strong>Available Seats</strong></div>
+                                    <div class="fs-4">@availableSeats.Count</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="fas fa-clock fa-2x text-warning mb-2"></i>
+                                    <div><strong>Duration</strong></div>
+                                    <div>
+                                        @{
+                                            var duration = Model.ArrivalTime - Model.DepartureTime;
+                                        }
+                                        @duration.Hours h @duration.Minutes m
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seat Selection -->
+                @if (User.Identity?.IsAuthenticated == true && availableSeats.Any())
+                {
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold mb-4">
+                                <i class="fas fa-chair text-primary me-2"></i>Select Your Seat
+                            </h4>
+                            
+                            <div class="seat-legend mb-4">
+                                <div class="legend-item">
+                                    <div class="legend-box" style="background: #28a745; border: 2px solid #28a745;"></div>
+                                    <span>Available</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-box" style="background: #dc3545; border: 2px solid #dc3545;"></div>
+                                    <span>Booked</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-box" style="background: #1E90FF; border: 2px solid #0047AB;"></div>
+                                    <span>Selected</span>
+                                </div>
+                            </div>
+                            
+                            <form id="bookingForm" asp-controller="Api/Bookings" asp-action="Create" method="post">
+                                <input type="hidden" name="FlightId" value="@Model.Id" />
+                                <input type="hidden" id="selectedSeat" name="SeatNumber" />
+                                
+                                <div class="seat-map mx-auto">
+                                    @foreach (var seat in Model.Seats.OrderBy(s => s.SeatNumber))
+                                    {
+                                        <div class="seat @(seat.IsBooked ? "booked" : "available")" 
+                                             data-seat="@seat.SeatNumber"
+                                             onclick="@(seat.IsBooked ? "" : "selectSeat(this)")">
+                                            @seat.SeatNumber
+                                        </div>
+                                    }
+                                </div>
+                                
+                                <div id="bookingInfo" class="mt-4 alert alert-info" style="display: none;">
+                                    <h5>Booking Details</h5>
+                                    <p class="mb-2"><strong>Flight:</strong> @Model.FlightNumber</p>
+                                    <p class="mb-2"><strong>Route:</strong> @Model.Origin → @Model.Destination</p>
+                                    <p class="mb-2"><strong>Date:</strong> @Model.DepartureTime.ToString("MMMM dd, yyyy")</p>
+                                    <p class="mb-0"><strong>Selected Seat:</strong> <span id="displaySeat"></span></p>
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <button type="button" id="bookButton" class="btn btn-primary btn-lg px-5" style="display: none;" onclick="confirmBooking()">
+                                        <i class="fas fa-check-circle me-2"></i>Confirm Booking
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-5 text-center">
+                            <i class="fas fa-lock fa-4x text-muted mb-3"></i>
+                            <h4>Login Required</h4>
+                            <p class="text-muted">Please login to book this flight</p>
+                            <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Context.Request.Path" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login to Book
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-5 text-center">
+                            <i class="fas fa-times-circle fa-4x text-danger mb-3"></i>
+                            <h4>Flight Full</h4>
+                            <p class="text-muted">All seats have been booked</p>
+                        </div>
+                    </div>
+                }
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="card shadow-lg border-0 sticky-top" style="top: 20px;">
+                    <div class="card-body p-4">
+                        @if (!string.IsNullOrEmpty(Model.Airline.LogoUrl))
+                        {
+                            <div class="text-center mb-4">
+                                <img src="@Model.Airline.LogoUrl" alt="@Model.Airline.Name" style="max-height: 100px;">
+                            </div>
+                        }
+                        
+                        <h5 class="fw-bold mb-3">Quick Info</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-building text-primary me-2"></i>
+                                <strong>Airline:</strong> @Model.Airline.Name
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-globe text-primary me-2"></i>
+                                <strong>Country:</strong> @Model.Airline.Country
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-plane-up text-primary me-2"></i>
+                                <strong>Aircraft:</strong> @Model.Aircraft.Model
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-chair text-primary me-2"></i>
+                                <strong>Capacity:</strong> @Model.TotalSeats seats
+                            </li>
+                        </ul>
+                        
+                        <hr>
+                        
+                        <a asp-action="Search" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-search me-2"></i>Search Other Flights
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        let selectedSeatElement = null;
+        
+        function selectSeat(element) {
+            // Deselect previous seat
+            if (selectedSeatElement) {
+                selectedSeatElement.classList.remove('selected');
+            }
+            
+            // Select new seat
+            element.classList.add('selected');
+            selectedSeatElement = element;
+            
+            const seatNumber = element.dataset.seat;
+            document.getElementById('selectedSeat').value = seatNumber;
+            document.getElementById('displaySeat').textContent = seatNumber;
+            document.getElementById('bookingInfo').style.display = 'block';
+            document.getElementById('bookButton').style.display = 'inline-block';
+        }
+        
+        async function confirmBooking() {
+            const seatNumber = document.getElementById('selectedSeat').value;
+            
+            if (!seatNumber) {
+                alert('Please select a seat');
+                return;
+            }
+            
+            if (!confirm(`Confirm booking for seat ${seatNumber}?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/bookings', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        flightId: @Model.Id,
+                        seatNumber: seatNumber
+                    })
+                });
+                
+                if (response.ok) {
+                    alert('Booking confirmed successfully!');
+                    window.location.href = '/User/Dashboard';
+                } else {
+                    const error = await response.json();
+                    alert('Booking failed: ' + (error.message || 'Unknown error'));
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+    </script>
+}

@@ -1,0 +1,124 @@
+@model FlightBookingSystem.Models.Airline
+
+@{
+    ViewData["Title"] = "Airline Details";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0">
+                <div class="card-header-custom d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Airline Details
+                    </h3>
+                    <a asp-action="Index" class="btn btn-light btn-sm">
+                        <i class="fas fa-arrow-left me-2"></i>Back
+                    </a>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-md-4 text-center">
+                            @if (!string.IsNullOrEmpty(Model.LogoUrl))
+                            {
+                                <img src="@Model.LogoUrl" alt="@Model.Name" class="img-fluid mb-3" style="max-height: 200px;">
+                            }
+                            else
+                            {
+                                <i class="fas fa-plane fa-5x text-muted mb-3"></i>
+                            }
+                        </div>
+                        <div class="col-md-8">
+                            <h2 class="fw-bold mb-3">@Model.Name</h2>
+                            <div class="mb-2">
+                                <strong><i class="fas fa-map-marker-alt text-primary me-2"></i>Country:</strong>
+                                <span>@Model.Country</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong><i class="fas fa-plane-up text-primary me-2"></i>Total Aircrafts:</strong>
+                                <span class="badge bg-primary">@Model.Aircrafts.Count</span>
+                            </div>
+                            <div class="mb-2">
+                                <strong><i class="fas fa-calendar-alt text-primary me-2"></i>Total Flights:</strong>
+                                <span class="badge bg-success">@Model.Flights.Count</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.TailDesign))
+                    {
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">Tail Design</h5>
+                            <img src="@Model.TailDesign" alt="Tail Design" class="img-fluid rounded" style="max-height: 150px;">
+                        </div>
+                    }
+                    
+                    <hr>
+                    
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                            <i class="fas fa-edit me-2"></i>Edit
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                            <i class="fas fa-trash me-2"></i>Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Aircrafts Section -->
+            @if (Model.Aircrafts.Any())
+            {
+                <div class="card shadow-lg border-0 mt-4">
+                    <div class="card-header-custom">
+                        <h5 class="mb-0">
+                            <i class="fas fa-plane-up me-2"></i>Fleet (@Model.Aircrafts.Count Aircrafts)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="list-group">
+                            @foreach (var aircraft in Model.Aircrafts)
+                            {
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">@aircraft.Model</h6>
+                                            <small class="text-muted">@aircraft.Manufacturer</small>
+                                        </div>
+                                        <span class="badge bg-primary">@aircraft.SeatCapacity seats</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+```
+
+---
+
+## ✅ **VERIFY FOLDER STRUCTURE**
+
+Make sure you have:
+```
+Views/
+├── Airlines/
+│   ├── Index.cshtml         ✅
+│   ├── Create.cshtml        ✅ NEW!
+│   ├── Edit.cshtml          ✅ NEW!
+│   ├── Delete.cshtml        ✅ NEW!
+│   └── Details.cshtml       ✅ NEW!
+├── Admin/
+│   └── Dashboard.cshtml     ✅
+├── User/
+│   └── Dashboard.cshtml     ✅
+├── Home/
+│   ├── Index.cshtml         ✅
+│   └── Privacy.cshtml       ✅
+└── Shared/
+    ├── _Layout.cshtml       ✅
+    ├── _LoginPartial.cshtml ✅
+    └── _ValidationScriptsPartial.cshtml ✅

@@ -1,0 +1,152 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!-- Header -->
+<section class="bg-primary-custom text-white py-4">
+    <div class="container">
+        <h1 class="mb-0">
+            <i class="fas fa-chart-line me-2"></i>Admin Dashboard
+        </h1>
+        <p class="mb-0">System Overview and Statistics</p>
+    </div>
+</section>
+
+<!-- Stats Cards -->
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card dashboard-card-blue h-100">
+                    <div class="card-body">
+                        <i class="fas fa-building dashboard-card-icon"></i>
+                        <h6 class="text-uppercase mb-2">Airlines</h6>
+                        <h3 class="mb-0">@ViewBag.TotalAirlines</h3>
+                        <a asp-controller="Airlines" asp-action="Index" class="btn btn-light btn-sm mt-3">
+                            <i class="fas fa-arrow-right me-1"></i>Manage
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card dashboard-card-green h-100">
+                    <div class="card-body">
+                        <i class="fas fa-plane-up dashboard-card-icon"></i>
+                        <h6 class="text-uppercase mb-2">Aircrafts</h6>
+                        <h3 class="mb-0">@ViewBag.TotalAircrafts</h3>
+                        <a asp-controller="Aircrafts" asp-action="Index" class="btn btn-light btn-sm mt-3">
+                            <i class="fas fa-arrow-right me-1"></i>Manage
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card dashboard-card-orange h-100">
+                    <div class="card-body">
+                        <i class="fas fa-calendar-alt dashboard-card-icon"></i>
+                        <h6 class="text-uppercase mb-2">Flights</h6>
+                        <h3 class="mb-0">@ViewBag.TotalFlights</h3>
+                        <a asp-controller="Flights" asp-action="Index" class="btn btn-light btn-sm mt-3">
+                            <i class="fas fa-arrow-right me-1"></i>Manage
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="card dashboard-card dashboard-card-purple h-100">
+                    <div class="card-body">
+                        <i class="fas fa-ticket-alt dashboard-card-icon"></i>
+                        <h6 class="text-uppercase mb-2">Bookings</h6>
+                        <h3 class="mb-0">@ViewBag.TotalBookings</h3>
+                        <a asp-controller="Bookings" asp-action="Index" class="btn btn-light btn-sm mt-3">
+                            <i class="fas fa-arrow-right me-1"></i>View All
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clock text-primary me-2"></i>Upcoming Flights
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.UpcomingFlights != null && ((IEnumerable<dynamic>)ViewBag.UpcomingFlights).Any())
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var flight in ViewBag.UpcomingFlights)
+                                {
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">@flight.FlightNumber</h6>
+                                                <small class="text-muted">
+                                                    @flight.Origin → @flight.Destination
+                                                </small>
+                                            </div>
+                                            <div class="text-end">
+                                                <small class="d-block">@flight.DepartureTime.ToString("MMM dd")</small>
+                                                <small class="text-primary">@flight.DepartureTime.ToString("HH:mm")</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted text-center py-3">No upcoming flights</p>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-ticket-alt text-success me-2"></i>Recent Bookings
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.RecentBookings != null && ((IEnumerable<dynamic>)ViewBag.RecentBookings).Any())
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var booking in ViewBag.RecentBookings)
+                                {
+                                    <div class="list-group-item px-0">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">@booking.Flight.FlightNumber</h6>
+                                                <small class="text-muted">
+                                                    @booking.User.Email - Seat @booking.SeatNumber
+                                                </small>
+                                            </div>
+                                            <div class="text-end">
+                                                <small class="d-block">@booking.BookingDate.ToString("MMM dd")</small>
+                                                <span class="badge bg-success">Confirmed</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-muted text-center py-3">No bookings yet</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,94 @@
+@model FlightBookingSystem.Models.Airline
+
+@{
+    ViewData["Title"] = "Create Airline";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header-custom">
+                    <h3 class="mb-0">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Airline
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label">
+                                    <i class="fas fa-building me-2"></i>Airline Name
+                                </label>
+                                <input asp-for="Name" class="form-control" placeholder="e.g., Philippine Airlines" />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Country" class="form-label">
+                                    <i class="fas fa-flag me-2"></i>Country
+                                </label>
+                                <input asp-for="Country" class="form-control" placeholder="e.g., Philippines" />
+                                <span asp-validation-for="Country" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="logoFile" class="form-label">
+                                    <i class="fas fa-image me-2"></i>Airline Logo
+                                </label>
+                                <input type="file" class="form-control" id="logoFile" name="logoFile" accept="image/*" onchange="previewImage(this, 'logoPreview')">
+                                <small class="text-muted">Recommended: PNG or JPG, max 2MB</small>
+                                <div class="mt-2">
+                                    <img id="logoPreview" src="#" alt="Logo Preview" style="max-height: 150px; display: none;" class="img-thumbnail">
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="tailFile" class="form-label">
+                                    <i class="fas fa-paint-brush me-2"></i>Tail Design
+                                </label>
+                                <input type="file" class="form-control" id="tailFile" name="tailFile" accept="image/*" onchange="previewImage(this, 'tailPreview')">
+                                <small class="text-muted">Aircraft tail design image</small>
+                                <div class="mt-2">
+                                    <img id="tailPreview" src="#" alt="Tail Preview" style="max-height: 150px; display: none;" class="img-thumbnail">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Create Airline
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function previewImage(input, previewId) {
+            var preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

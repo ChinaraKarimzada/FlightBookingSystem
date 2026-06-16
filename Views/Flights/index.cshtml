@@ -1,0 +1,99 @@
+@model IEnumerable<FlightBookingSystem.Models.Flight>
+
+@{
+    ViewData["Title"] = "Manage Flights";
+    var flights = Model ?? Enumerable.Empty<FlightBookingSystem.Models.Flight>();
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="fw-bold">
+                <i class="fas fa-calendar-alt text-primary me-2"></i>Flights Management
+            </h1>
+            <p class="text-muted">Manage all scheduled flights</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus-circle me-2"></i>Add New Flight
+            </a>
+        </div>
+    </div>
+
+    @if (flights.Any())
+    {
+        <div class="card table-custom">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th>Flight Number</th>
+                                <th>Route</th>
+                                <th>Departure</th>
+                                <th>Airline</th>
+                                <th>Aircraft</th>
+                                <th>Seats</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var flight in flights)
+                            {
+                                var availableSeats = flight.Seats?.Count(s => !s.IsBooked) ?? 0;
+                                var bookedSeats = flight.Seats?.Count(s => s.IsBooked) ?? 0;
+                                <tr>
+                                    <td class="fw-bold">
+                                        <i class="fas fa-plane text-primary me-2"></i>
+                                        @flight.FlightNumber
+                                    </td>
+                                    <td>
+                                        @flight.Origin
+                                        <i class="fas fa-arrow-right mx-2 text-muted"></i>
+                                        @flight.Destination
+                                    </td>
+                                    <td>
+                                        <div>@flight.DepartureTime.ToString("MMM dd, yyyy")</div>
+                                        <small class="text-primary">@flight.DepartureTime.ToString("HH:mm")</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-airline">@flight.Airline!.Name</span>
+                                    </td>
+                                    <td>@flight.Aircraft!.Model</td>
+                                    <td>
+                                        <span class="badge bg-success">@availableSeats available</span>
+                                        <span class="badge bg-secondary">@bookedSeats booked</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Details" asp-route-id="@flight.Id" class="btn btn-sm btn-info" title="Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@flight.Id" class="btn btn-sm btn-warning" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@flight.Id" class="btn btn-sm btn-danger" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-plane-slash fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No flights found</h4>
+            <p class="text-muted">Click "Add New Flight" to create one</p>
+            <a asp-action="Create" class="btn btn-primary btn-lg mt-3">
+                <i class="fas fa-plus-circle me-2"></i>Add New Flight
+            </a>
+        </div>
+    }
+</div>

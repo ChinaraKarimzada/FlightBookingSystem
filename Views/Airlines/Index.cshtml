@@ -1,0 +1,98 @@
+@model IEnumerable<FlightBookingSystem.Models.Airline>
+
+@{
+    ViewData["Title"] = "Manage Airlines";
+    var airlines = Model ?? Enumerable.Empty<FlightBookingSystem.Models.Airline>();
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="fw-bold">
+                <i class="fas fa-building text-primary me-2"></i>Airlines Management
+            </h1>
+            <p class="text-muted">Manage all airlines in the system</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="fas fa-plus-circle me-2"></i>Add New Airline
+            </a>
+        </div>
+    </div>
+
+    @if (airlines.Any())
+    {
+        <div class="card table-custom">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th>Logo</th>
+                                <th>Airline Name</th>
+                                <th>Country</th>
+                                <th>Tail Design</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var airline in airlines)
+                            {
+                                <tr>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(airline.LogoUrl))
+                                        {
+                                            <img src="@airline.LogoUrl" alt="@airline.Name" style="height: 50px; width: auto;" class="rounded">
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-plane fa-2x text-muted"></i>
+                                        }
+                                    </td>
+                                    <td class="fw-bold">@airline.Name</td>
+                                    <td>
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>@airline.Country
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(airline.TailDesign))
+                                        {
+                                            <img src="@airline.TailDesign" alt="Tail Design" style="height: 40px; width: auto;" class="rounded">
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No image</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Details" asp-route-id="@airline.Id" class="btn btn-sm btn-info" title="Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@airline.Id" class="btn btn-sm btn-warning" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@airline.Id" class="btn btn-sm btn-danger" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-plane-slash fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No airlines found</h4>
+            <p class="text-muted">Click "Add New Airline" to create one</p>
+            <a asp-action="Create" class="btn btn-primary btn-lg mt-3">
+                <i class="fas fa-plus-circle me-2"></i>Add New Airline
+            </a>
+        </div>
+    }
+</div>

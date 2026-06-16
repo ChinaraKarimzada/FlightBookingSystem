@@ -1,0 +1,226 @@
+@{
+    ViewData["Title"] = "My Dashboard";
+}
+
+<!-- Welcome Section -->
+<section class="bg-primary-custom text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">
+                    <i class="fas fa-user-circle me-2"></i>Welcome back, @ViewBag.UserName!
+                </h1>
+                <p class="lead mb-0">Manage your bookings and discover new destinations</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a asp-controller="Flights" asp-action="Search" class="btn btn-light btn-lg">
+                    <i class="fas fa-search me-2"></i>Search Flights
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Cards -->
+<section class="py-4 bg-light">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card dashboard-card dashboard-card-blue h-100">
+                    <div class="card-body">
+                        <i class="fas fa-ticket-alt dashboard-card-icon"></i>
+                        <h6 class="text-uppercase mb-2">Total Bookings</h6>
+                        <h3 class="mb-0">@ViewBag.TotalBookings</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card dashboard-card dashboard-card-green h-100">
+                    <div class="card-body">
+                        <i class="fas fa-plane-departure dashboard-card-icon"></i>
+                        <h6 class="text-uppercase mb-2">Upcoming Trips</h6>
+                        <h3 class="mb-0">@ViewBag.UpcomingBookings</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- My Bookings Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">
+                <i class="fas fa-calendar-check text-primary me-2"></i>My Recent Bookings
+            </h2>
+            <a asp-controller="Bookings" asp-action="MyBookings" class="btn btn-outline-primary">
+                <i class="fas fa-list me-2"></i>View All
+            </a>
+        </div>
+
+        @if (ViewBag.MyBookings != null && ((IEnumerable<dynamic>)ViewBag.MyBookings).Any())
+        {
+            <div class="row g-4">
+                @foreach (var booking in ViewBag.MyBookings)
+                {
+                    <div class="col-md-12">
+                        <div class="card flight-card">
+                            <div class="card-body">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2 text-center">
+                                        @if (!string.IsNullOrEmpty(booking.Flight.Airline.LogoUrl))
+                                        {
+                                            <img src="@booking.Flight.Airline.LogoUrl" alt="@booking.Flight.Airline.Name" style="max-height: 60px;">
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-plane fa-3x text-primary"></i>
+                                        }
+                                        <div class="mt-2">
+                                            <small class="badge badge-airline">@booking.Flight.Airline.Name</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="mb-2">@booking.Flight.FlightNumber</h5>
+                                        <div class="flight-route">
+                                            <div>
+                                                <div class="flight-time">@booking.Flight.DepartureTime.ToString("HH:mm")</div>
+                                                <div class="flight-city">@booking.Flight.Origin</div>
+                                            </div>
+                                            <div class="text-center px-3">
+                                                <i class="fas fa-plane flight-route-icon"></i>
+                                            </div>
+                                            <div>
+                                                <div class="flight-time">@booking.Flight.ArrivalTime.ToString("HH:mm")</div>
+                                                <div class="flight-city">@booking.Flight.Destination</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 text-center">
+                                        <small class="text-muted d-block">Date</small>
+                                        <strong>@booking.Flight.DepartureTime.ToString("MMM dd, yyyy")</strong>
+                                        <div class="mt-2">
+                                            <small class="text-muted d-block">Seat</small>
+                                            <span class="badge bg-primary">@booking.SeatNumber</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 text-center">
+                                        @if (booking.Flight.DepartureTime > DateTime.Now)
+                                        {
+                                            <span class="badge badge-available mb-2">
+                                                <i class="fas fa-clock me-1"></i>Upcoming
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary mb-2">
+                                                <i class="fas fa-check me-1"></i>Completed
+                                            </span>
+                                        }
+                                        <div class="mt-2">
+                                            <small class="text-muted">Booked: @booking.BookingDate.ToString("MMM dd")</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="card text-center py-5">
+                <div class="card-body">
+                    <i class="fas fa-ticket-alt fa-4x text-muted mb-3"></i>
+                    <h4 class="text-muted">No bookings yet</h4>
+                    <p class="text-muted">Start your journey by booking your first flight!</p>
+                    <a asp-controller="Flights" asp-action="Search" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search me-2"></i>Search Flights
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Available Flights Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5 fw-bold">
+            <i class="fas fa-star text-warning me-2"></i>Available Flights
+        </h2>
+        @if (ViewBag.UpcomingFlights != null && ((IEnumerable<dynamic>)ViewBag.UpcomingFlights).Any())
+        {
+            <div class="row g-4">
+                @foreach (var flight in ViewBag.UpcomingFlights)
+                {
+                    var availableSeats = ((IEnumerable<Seat>)flight.Seats).Count(s => !s.IsBooked);
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card flight-card h-100">
+                            <div class="card-header-custom d-flex justify-content-between align-items-center">
+                                <span>
+                                    <i class="fas fa-plane me-2"></i>@flight.FlightNumber
+                                </span>
+                                <span class="badge badge-airline">@flight.Airline.Name</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="flight-route">
+                                    <div class="text-center">
+                                        <div class="flight-time">@flight.DepartureTime.ToString("HH:mm")</div>
+                                        <div class="flight-city">@flight.Origin</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <i class="fas fa-plane flight-route-icon"></i>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="flight-time">@flight.ArrivalTime.ToString("HH:mm")</div>
+                                        <div class="flight-city">@flight.Destination</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-2"></i>@flight.DepartureTime.ToString("MMMM dd, yyyy")
+                                    </small>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    @if (availableSeats > 0)
+                                    {
+                                        <span class="badge badge-available">
+                                            <i class="fas fa-check-circle me-1"></i>@availableSeats seats
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-full">
+                                            <i class="fas fa-times-circle me-1"></i>Full
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-0 pt-0">
+                                @if (availableSeats > 0)
+                                {
+                                    <a asp-controller="Flights" asp-action="Details" asp-route-id="@flight.Id" 
+                                       class="btn btn-primary w-100">
+                                        <i class="fas fa-ticket-alt me-2"></i>Book Now
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary w-100" disabled>
+                                        <i class="fas fa-ban me-2"></i>Unavailable
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
